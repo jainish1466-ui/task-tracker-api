@@ -1,4 +1,6 @@
-print("Welcome to Task Tracker API")
+from fastapi import FastAPI
+
+app = FastAPI()
 
 tasks = [
     {"id": 1, "task": "Complete Assignment", "status": "Pending"},
@@ -6,8 +8,19 @@ tasks = [
     {"id": 3, "task": "Practice Git", "status": "Pending"}
 ]
 
+
 def filter_tasks(status):
     return [task for task in tasks if task["status"] == status]
 
-print("Pending Tasks:")
-print(filter_tasks("Pending"))
+
+@app.get("/")
+def home():
+    return {"message": "Welcome to Task Tracker API"}
+
+
+@app.get("/tasks")
+def get_tasks(status: str = None):
+    if status:
+        return filter_tasks(status)
+
+    return tasks
